@@ -75,3 +75,5 @@ script
   ./bin/send-worker >> /var/log/hipush-send-worker.log 2>&1
 end script
 ```
+
+- create log file `touch /var/log/hipush-send-worker.log && chown deploy:deploy /var/log/hipush-send-worker.log`
