@@ -37,3 +37,41 @@ chmod 600 ~/.ssh/authorized_keys
 curl -sL https://deb.nodesource.com/setup | sudo bash -
 apt-get install nodejs build-essential
 ```
+
+### Create daemon
+
+In /etc/init/hipush-send-worker.conf
+
+```
+description "Start hipush send worker."
+
+env NODE_ENV=production
+env HIPUSH_DATABASE_PASSWORD=xx
+env HIPUSH_DATABASE_HOSTNAME=database.hipush.net
+env HIPUSH_SPN_AUTH_TOKEN_SALT=xx
+env HIPUSH_SPN_KEY_PASSWORD=xx
+env HIPUSH_INTERNAL_AUTH_SECRET=xx
+env AWS_ACCESS_KEY=xx
+env AWS_SECRET=xx
+
+# Start on boot/reboot
+start on runlevel [2345]
+
+# Stop on shutdown/reboot
+stop on runlevel [016]
+
+respawn
+
+setuid deploy
+
+limit nofile 1000000 1000000
+
+
+# Enable core dumps:
+limit core unlimited unlimited
+
+script
+  cd /opt/hipush/current
+  ./bin/send-worker >> /var/log/hipush-send-worker.log 2>&1
+end script
+```
