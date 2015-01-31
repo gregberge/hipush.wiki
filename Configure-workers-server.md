@@ -82,3 +82,9 @@ end script
 touch /var/log/hipush-send-worker.log
 chown deploy:deploy /var/log/hipush-send-worker.log
 ```
+
+### Install bunyan
+
+```
+npm i -g bunyan
+```
