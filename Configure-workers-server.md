@@ -38,7 +38,7 @@ curl -sL https://deb.nodesource.com/setup | sudo bash -
 apt-get install nodejs build-essential
 ```
 
-### Create daemon
+### Create send worker daemon
 
 In /etc/init/hipush-send-worker.conf
 
@@ -81,6 +81,51 @@ end script
 ```
 touch /var/log/hipush-send-worker.log
 chown deploy:deploy /var/log/hipush-send-worker.log
+```
+
+### Create apn worker daemon
+
+In /etc/init/hipush-apn-worker.conf
+
+```
+description "Start hipush apn worker."
+
+env NODE_ENV=production
+env HIPUSH_DATABASE_PASSWORD=xx
+env HIPUSH_DATABASE_HOSTNAME=database.hipush.net
+env HIPUSH_SPN_AUTH_TOKEN_SALT=xx
+env HIPUSH_SPN_KEY_PASSWORD=xx
+env HIPUSH_INTERNAL_AUTH_SECRET=xx
+env AWS_ACCESS_KEY=xx
+env AWS_SECRET=xx
+
+# Start on boot/reboot
+start on runlevel [2345]
+
+# Stop on shutdown/reboot
+stop on runlevel [016]
+
+respawn
+
+setuid deploy
+
+limit nofile 1000000 1000000
+
+
+# Enable core dumps:
+limit core unlimited unlimited
+
+script
+  cd /opt/hipush/current
+  ./bin/apn-worker >> /var/log/hipush-apn-worker.log 2>&1
+end script
+```
+
+- create log file:
+
+```
+touch /var/log/hipush-apn-worker.log
+chown deploy:deploy /var/log/hipush-apn-worker.log
 ```
 
 ### Install bunyan
