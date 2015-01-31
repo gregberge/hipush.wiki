@@ -30,3 +30,10 @@ mkdir ~/.ssh
 touch ~/.ssh/authorized_keys
 chmod 600 ~/.ssh/authorized_keys
 ```
+
+### Install nodejs
+
+```
+curl -sL https://deb.nodesource.com/setup | sudo bash -
+apt-get install nodejs build-essential
+```
