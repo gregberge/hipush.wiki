@@ -76,4 +76,9 @@ script
 end script
 ```
 
-- create log file `touch /var/log/hipush-send-worker.log && chown deploy:deploy /var/log/hipush-send-worker.log`
+- create log file:
+
+```
+touch /var/log/hipush-send-worker.log
+chown deploy:deploy /var/log/hipush-send-worker.log
+```
