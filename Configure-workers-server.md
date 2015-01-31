@@ -133,3 +133,7 @@ chown deploy:deploy /var/log/hipush-apn-worker.log
 ```
 npm i -g bunyan
 ```
+
+### Add spn config
+
+Put hipush.crt and hipush.key in `/etc/hipush/spn/`. Change chown to "deploy:deploy".
