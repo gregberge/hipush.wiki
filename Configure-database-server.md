@@ -1,3 +1,11 @@
+### Edit hosts
+
+- Add the following entries in /etc/hosts:
+
+```
+127.0.0.1 database.hipush.net
+```
+
 ### Install PostgreSQL
 
 ```
