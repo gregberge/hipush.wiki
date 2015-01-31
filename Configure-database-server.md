@@ -27,8 +27,10 @@ apt-get install postgresql-9.4 pgadmin3
 host    hipush          hipush          78.193.21.40/24         trust
 # Bagnolet
 host    hipush          hipush          82.224.186.79/24        trust
-# Hipush.net
+# hipush-http
 host    hipush          hipush          10.133.203.201/24       trust
+# hipush-workers
+host    hipush          hipush          10.133.200.161/24       trust
 ```
 
 - Create user and role hipush, log in as postgres user, run psql and type:
